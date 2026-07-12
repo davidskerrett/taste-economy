@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Taste Economy — a book by David Skerrett &amp; Mark Brill</title>
+<meta name="description" content="The Taste Economy: Human Judgement in the Age of Infinite Output. A new book by David Skerrett and Mark Brill. November 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#04070F;
+    --ion:#6FB7FF;
+    --signal:#9FE0FF;
+    --dawn:#E8B98A;
+    --mist:#EDF3F4;
+    --ink:#12222B;
+    --sea:#0E3A3C;
+    --pine:#12302A;
+    --hairline:rgba(159,224,255,.18);
+    --hairline-dark:rgba(18,34,43,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Manrope',sans-serif;
+    color:var(--mist);
+    background:var(--void);
+    overflow-x:hidden;
+    line-height:1.6;
+    position:relative;
+  }
+
+  /* ===== The full descent: space, atmosphere, sky, horizon ===== */
+  .sky{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:linear-gradient(
+      to bottom,
+      #04070F 0%,
+      #060C1C 10%,
+      #0A1830 22%,
+      #14294A 34%,
+      #24436B 44%,
+      #40668E 53%,
+      #6C93B2 61%,
+      #9BBCCE 68%,
+      #C4DAE2 74%,
+      #E2EEF0 79%,
+      #EDF3F4 83%,
+      #EDF3F4 100%
+    );
+    pointer-events:none;
+  }
+  .stars{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.7;
+  }
+  main{position:relative;z-index:1;}
+
+  .mono{
+    font-family:'DM Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--signal);
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:6rem 1.5rem 4rem;
+    position:relative;
+  }
+  .hero .eyebrow{margin-bottom:2.2rem;opacity:0;animation:rise .9s ease .2s forwards;}
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:clamp(3rem,10vw,6.5rem);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    max-width:12ch;
+    opacity:0;
+    animation:rise 1s ease .45s forwards;
+  }
+  .hero h1 em{font-style:italic;color:var(--signal);}
+  .hero .subtitle{
+    margin-top:1.4rem;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.2rem,3.4vw,1.7rem);
+    color:rgba(237,243,244,.9);
+    opacity:0;
+    animation:rise 1s ease .65s forwards;
+  }
+  .hero .sub{
+    margin-top:1.8rem;
+    max-width:32rem;
+    font-size:clamp(.95rem,2.2vw,1.08rem);
+    color:rgba(237,243,244,.72);
+    opacity:0;
+    animation:rise 1s ease .85s forwards;
+  }
+  .hero .authors{margin-top:2.4rem;opacity:0;animation:rise 1s ease 1.05s forwards;}
+  .hero .authors .mono{color:rgba(237,243,244,.65);}
+  .scrollcue{
+    position:absolute;
+    bottom:2rem;left:50%;
+    transform:translateX(-50%);
+    width:1px;height:56px;
+    background:linear-gradient(to bottom,transparent,var(--signal));
+    opacity:0;
+    animation:rise 1s ease 1.35s forwards;
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero *,.scrollcue,.reveal{
+      animation:none!important;opacity:1!important;transform:none!important;transition:none!important;
+    }
+  }
+
+  /* ===== Sections ===== */
+  section{max-width:44rem;margin:0 auto;padding:6rem 1.5rem;}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  .lede{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.5rem,4vw,2.1rem);
+    font-weight:400;
+    line-height:1.35;
+  }
+  .lede em{font-style:italic;color:var(--signal);}
+  .body-copy{margin-top:1.6rem;color:rgba(237,243,244,.8);font-size:1.02rem;}
+  .body-copy + .body-copy{margin-top:1.1rem;}
+
+  /* ===== Three T's ===== */
+  .ts{padding-top:2rem;}
+  .t-block{
+    border-top:1px solid var(--hairline);
+    padding:3rem 0;
+    display:grid;
+    grid-template-columns:5.5rem 1fr;
+    gap:1.5rem;
+  }
+  .t-glyph{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:4rem;line-height:1;
+    color:var(--ion);opacity:.9;
+  }
+  .t-block h3{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;font-size:1.8rem;margin-bottom:.7rem;
+  }
+  .t-block p{color:rgba(237,243,244,.78);font-size:.98rem;}
+  @media(max-width:520px){
+    .t-block{grid-template-columns:1fr;gap:.6rem;}
+    .t-glyph{font-size:3rem;}
+  }
+
+  /* ===== Light sections (below the cloud layer) ===== */
+  .light{color:var(--ink);}
+  .light .mono{color:#33606E;}
+  .light p,.light .body-copy{color:rgba(18,34,43,.82);}
+  .light a{color:var(--ink);}
+
+  /* ===== Release panel ===== */
+  .release{
+    text-align:center;
+    border-top:1px solid var(--hairline-dark);
+    border-bottom:1px solid var(--hairline-dark);
+    max-width:44rem;
+  }
+  .release .date{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2.4rem,7vw,3.6rem);
+    font-weight:500;
+    font-style:italic;
+    margin:1.2rem 0 .8rem;
+    color:#F7EFDF;
+    text-shadow:0 1px 2px rgba(4,7,15,.35), 0 6px 24px rgba(4,7,15,.25);
+  }
+  .release p{max-width:30rem;margin:0 auto;}
+
+  /* ===== The making of ===== */
+  .timeline{list-style:none;margin-top:2.4rem;}
+  .timeline li{
+    border-top:1px solid var(--hairline-dark);
+    padding:1.8rem 0;
+    display:grid;
+    grid-template-columns:9rem 1fr;
+    gap:1.4rem;
+  }
+  .timeline li:last-child{border-bottom:1px solid var(--hairline-dark);}
+  .timeline .when{
+    font-family:'DM Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#33606E;
+    padding-top:.35rem;
+  }
+  .timeline h3{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:1.35rem;
+    margin-bottom:.4rem;
+  }
+  .timeline p{font-size:.94rem;}
+  @media(max-width:520px){
+    .timeline li{grid-template-columns:1fr;gap:.4rem;}
+  }
+
+  /* ===== Authors ===== */
+  .author-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:2.5rem;margin-top:2.5rem;
+  }
+  @media(max-width:640px){.author-grid{grid-template-columns:1fr;}}
+  .author h4{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;font-size:1.5rem;margin:.4rem 0 .6rem;
+  }
+  .author p{font-size:.94rem;}
+  .author a{
+    display:inline-block;margin-top:.9rem;
+    font-family:'DM Mono',monospace;
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    text-decoration:none;
+    border-bottom:1px solid var(--hairline-dark);
+    padding-bottom:2px;
+  }
+  .author a:hover,.author a:focus-visible{border-color:var(--ink);}
+
+  /* ===== From the authors ===== */
+  .writing-list{margin-top:2rem;list-style:none;}
+  .writing-list li{border-top:1px solid var(--hairline-dark);}
+  .writing-list li:last-child{border-bottom:1px solid var(--hairline-dark);}
+  .writing-list a{
+    display:block;padding:1.2rem 0;
+    text-decoration:none;
+    transition:padding-left .25s ease,color .25s ease;
+  }
+  .writing-list a:hover,.writing-list a:focus-visible{padding-left:.6rem;color:#0E5A66;}
+  .writing-list .mono{display:block;margin-bottom:.25rem;color:rgba(18,34,43,.55);}
+
+  /* ===== Cover showcase ===== */
+  .cover-panel{
+    text-align:center;
+    padding-top:3rem;
+    padding-bottom:4rem;
+  }
+  .cover-wrap{
+    display:inline-block;
+    margin-top:2.4rem;
+    perspective:1000px;
+  }
+  .cover-wrap img{
+    display:block;
+    width:min(320px,72vw);
+    height:auto;
+    border-radius:4px;
+    transform:rotateY(-6deg) rotateX(1.5deg);
+    box-shadow:
+      0 30px 60px -18px rgba(4,7,15,.45),
+      0 12px 24px -12px rgba(4,7,15,.3),
+      -14px 0 28px -20px rgba(4,7,15,.5);
+    transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s ease;
+  }
+  .cover-wrap:hover img{
+    transform:rotateY(0deg) rotateX(0deg) translateY(-8px);
+    box-shadow:
+      0 42px 80px -20px rgba(4,7,15,.5),
+      0 16px 32px -14px rgba(4,7,15,.32);
+  }
+  .cover-panel .caption{
+    margin-top:1.8rem;
+    font-family:'DM Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:rgba(18,34,43,.5);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cover-wrap img,.cover-wrap:hover img{transform:none;transition:none;}
+  }
+
+  /* ===== Landfall: horizon, land and sea ===== */
+  .landfall{
+    position:relative;
+    margin-top:4rem;
+  }
+  .landfall svg{display:block;width:100%;height:auto;}
+  footer{
+    background:linear-gradient(to bottom,var(--sea),var(--pine));
+    text-align:center;
+    padding:3.5rem 1.5rem 4.5rem;
+    color:rgba(237,243,244,.75);
+    font-size:.8rem;
+  }
+  footer .mono{display:block;margin-bottom:1rem;color:rgba(159,224,255,.75);}
+
+  a:focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+
+<main>
+
+  <!-- HERO — SPACE -->
+  <header class="hero">
+    <p class="eyebrow mono">A new book · November 2026</p>
+    <h1>The <em>Taste</em> Economy</h1>
+    <p class="subtitle">Human Judgement in the Age of Infinite Output</p>
+    <p class="sub">Intelligence is becoming cheap. Judgement is not. A book about how Tokens, Taste and Talent decide who wins in an AI-first world.</p>
+    <p class="authors mono">David Skerrett &amp; Mark Brill</p>
+    <div class="scrollcue"></div>
+  </header>
+
+  <!-- PREMISE — UPPER ATMOSPHERE -->
+  <section class="reveal">
+    <p class="mono" style="margin-bottom:1.4rem;">The premise</p>
+    <p class="lede">When every business has access to the same intelligence, the advantage moves somewhere else. It moves to <em>taste</em>.</p>
+    <p class="body-copy">For decades, competitive edge came from what you knew and how fast you could act on it. AI has collapsed that gap. The tools are the same, the models are the same, and the outputs are converging into a sea of competent sameness.</p>
+    <p class="body-copy">The Taste Economy argues that three forms of capital now decide the winners: the compute you burn, the judgement you apply, and the people who hold it all together. Spend on the first without the other two and you get expensive noise. This book is about getting all three right.</p>
+  </section>
+
+  <!-- THREE T'S — DESCENDING -->
+  <section class="ts reveal">
+    <p class="mono" style="margin-bottom:1rem;">Three forms of capital</p>
+
+    <div class="t-block">
+      <div class="t-glyph">T</div>
+      <div>
+        <h3>Tokens</h3>
+        <p>Compute is the new working capital, and most organisations have no idea what theirs is returning. From licence traps to pilots that never grow up, this section introduces Return on Tokens: a discipline for making every unit of intelligence spend answer for itself.</p>
+      </div>
+    </div>
+
+    <div class="t-block">
+      <div class="t-glyph">T</div>
+      <div>
+        <h3>Taste</h3>
+        <p>When production is infinite, selection is everything. Taste is the ability to know what good looks like before the market tells you, and it is the hardest capability to copy. Why the judgement layer, not the technology layer, is where brands will live or die.</p>
+      </div>
+    </div>
+
+    <div class="t-block" style="border-bottom:1px solid var(--hairline);">
+      <div class="t-glyph">T</div>
+      <div>
+        <h3>Talent</h3>
+        <p>AI does not remove people from the loop. It raises the stakes for the people who remain. What the AI-first organisation actually asks of its humans, and how to build teams where machine scale and human judgement compound rather than compete.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELEASE — BREAKING THROUGH THE CLOUDS -->
+  <section class="release reveal light">
+    <p class="mono">Publishing</p>
+    <p class="date">November 2026</p>
+    <p>Launching in two formats. Full details, extracts and pre-order to be revealed closer to publication.</p>
+  </section>
+
+  <!-- THE MAKING OF — DESCENDING TO PUBLICATION -->
+  <section class="reveal light">
+    <p class="mono" style="margin-bottom:.6rem;">The making of the book</p>
+    <p class="lede" style="color:var(--ink);">Written in the field, <em style="color:#0E5A66;">not from the sidelines.</em></p>
+    <ul class="timeline">
+      <li>
+        <div class="when">From July 2026</div>
+        <div>
+          <h3>Research and first interviews</h3>
+          <p>Primary research is under way. We are opening conversations with the leaders building, funding and governing AI, testing the book's arguments against what is actually happening inside organisations.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">August 2026</div>
+        <div>
+          <h3>In-depth leader interviews</h3>
+          <p>Extended interviews with executives, founders and investors across the AI ecosystem, capturing the case studies and first-hand accounts that anchor each of the three T's in real decisions, not theory.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">September 2026</div>
+        <div>
+          <h3>On the conference floor, and into review</h3>
+          <p>We take the work to the industry itself, reporting from Europe's leading AI gatherings as its decision-makers convene, and inviting a select panel of thought leaders to review the manuscript.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">October 2026</div>
+        <div>
+          <h3>Previews</h3>
+          <p>Extracts, early findings and previews released ahead of publication.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- AUTHORS — CLEAR SKY -->
+  <section class="reveal light">
+    <p class="mono" style="margin-bottom:1rem;">The authors</p>
+    <div class="author-grid">
+      <div class="author">
+        <h4>David Skerrett</h4>
+        <p>Founder of Think Go Digital and a strategist with 26 years in London agencies, most recently Group Strategy Director at Critical Mass (Omnicom). His writing on digital and AI strategy has appeared in Econsultancy and The Drum. Twice named a Drum Digerati, former MMA EMEA board member, and winner of 130+ industry awards including Cannes Lions and D&amp;AD.</p>
+        <a href="https://www.linkedin.com/in/davidskerrett/">LinkedIn ↗</a>
+      </div>
+      <div class="author">
+        <h4>Mark Brill</h4>
+        <p>Writer, academic and strategist working at the intersection of emerging technology, creativity and ethics. Founder of Formatie, with a long track record helping organisations and students make sense of what new technology actually changes, and what it doesn't.</p>
+        <a href="https://formatie.com">Formatie ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FROM THE AUTHORS — APPROACHING LAND -->
+  <section class="reveal light" style="padding-bottom:2rem;">
+    <p class="mono">From the authors</p>
+    <ul class="writing-list">
+      <li>
+        <a href="#">
+          <span class="mono">David Skerrett · LinkedIn</span>
+          What European C-Suites Get Wrong About AI ROI
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="mono">David Skerrett · LinkedIn</span>
+          More writing on Tokens, Taste and Talent — coming soon
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- THE COVER — ARRIVING -->
+  <section class="reveal light cover-panel">
+    <p class="mono">The book</p>
+    <div class="cover-wrap">
+      <img src="cover.jpg" alt="The Taste Economy hardback cover: navy background, the title in serif type above an embossed blue T-cubed coin, with the subtitle Human Judgement in the Age of Infinite Output" width="900" height="1387" loading="lazy">
+    </div>
+    <p class="caption">Early cover concept · Final design to be revealed</p>
+  </section>
+
+  <!-- LANDFALL — LAND AND SEA -->
+  <div class="landfall" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- distant hills -->
+      <path d="M0,150 C180,110 320,135 480,118 C640,101 780,130 940,112 C1100,94 1280,125 1440,105 L1440,220 L0,220 Z" fill="#33606E" opacity=".45"/>
+      <!-- mid hills -->
+      <path d="M0,170 C200,140 360,162 540,148 C720,134 880,160 1060,146 C1220,134 1340,155 1440,142 L1440,220 L0,220 Z" fill="#1E4A4A" opacity=".8"/>
+      <!-- foreground land meeting sea -->
+      <path d="M0,190 C240,168 480,186 720,176 C960,166 1200,184 1440,172 L1440,220 L0,220 Z" fill="#0E3A3C"/>
+    </svg>
+  </div>
+
+  <footer>
+    <span class="mono">The Taste Economy</span>
+    © 2026 David Skerrett &amp; Mark Brill. All rights reserved.
+  </footer>
+
+</main>
+
+<script>
+  // Star field, fades as you descend
+  const c = document.getElementById('stars');
+  const ctx = c.getContext('2d');
+  let stars = [];
+  function size(){
+    c.width = innerWidth * devicePixelRatio;
+    c.height = innerHeight * devicePixelRatio;
+    stars = Array.from({length: 140}, () => ({
+      x: Math.random() * c.width,
+      y: Math.random() * c.height * 0.65,
+      r: Math.random() * 1.3 + 0.2,
+      a: Math.random() * 0.7 + 0.15,
+      s: Math.random() * 0.008 + 0.002
+    }));
+  }
+  size();
+  addEventListener('resize', size);
+  let t = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    const fade = Math.max(0, 1 - scrollY / (innerHeight * 1.6));
+    for(const st of stars){
+      const tw = reduced ? 1 : (0.6 + 0.4 * Math.sin(t * st.s * 60 + st.x));
+      ctx.globalAlpha = st.a * tw * fade;
+      ctx.fillStyle = '#CFE8FF';
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r * devicePixelRatio, 0, Math.PI*2);
+      ctx.fill();
+    }
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Scroll reveals
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
